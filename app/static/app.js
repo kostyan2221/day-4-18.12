@@ -15,6 +15,9 @@ async function request(url, options = {}) {
 
 function renderTasks(tasks) {
   list.innerHTML = "";
+  const done = tasks.filter(t => t.completed).length;
+  const stats = document.querySelector("#stats");
+  if (stats) stats.textContent = `Всего: ${tasks.length} · Выполнено: ${done} · Осталось: ${tasks.length - done}`;
   if (tasks.length === 0) {
     list.textContent = "Пока задач нет. Добавь первую!";
     return;
@@ -95,3 +98,4 @@ form.addEventListener("submit", async (event) => {
 
 document.querySelector("#refresh").addEventListener("click", loadTasks);
 loadTasks();
+

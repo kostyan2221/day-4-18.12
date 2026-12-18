@@ -27,8 +27,8 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="StudyFlow API", lifespan=lifespan)
 
 @app.get("/api/tasks", response_model=list[TaskRead])
-def read_tasks(db: Session = Depends(get_db)):
-    return service.get_tasks(db)
+def read_tasks(completed: bool | None = None, q: str | None = None, db: Session = Depends(get_db)):
+    return service.get_tasks(db, completed, q)
 
 @app.post("/api/tasks", response_model=TaskRead, status_code=201)
 def add_task(data: TaskCreate, db: Session = Depends(get_db)):
@@ -49,3 +49,9 @@ def remove_task(task_id: int, db: Session = Depends(get_db)):
 
 static_dir = Path(__file__).parent / "static"
 app.mount("/", StaticFiles(directory=static_dir, html=True), name="static")
+
+
+
+@app.get("/api/stats")
+def read_stats(db: Session = Depends(get_db)):
+    return service.get_stats(db)
